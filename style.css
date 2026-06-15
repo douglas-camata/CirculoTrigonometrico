@@ -1,0 +1,1199 @@
+/* ==========================================================================
+   CSS DESIGN SYSTEM - APLICATIVO CÍRCULO TRIGONOMÉTRICO
+   Estilo moderno com suporte a Temas Claro/Escuro (Default: Escuro),
+   Glassmorphism e Responsividade Completa.
+   ========================================================================== */
+
+/* --- VARIÁVEIS DE TEMA (ESCURO POR PADRÃO) --- */
+:root {
+    --bg-app: #0f172a;          /* Slate 900 */
+    --bg-card: #1e293b;         /* Slate 800 */
+    --bg-input: #334155;        /* Slate 700 */
+    --border-color: #334155;    /* Slate 700 */
+    --text-main: #f8fafc;       /* Slate 50 */
+    --text-muted: #94a3b8;      /* Slate 400 */
+    --primary: #6366f1;         /* Indigo 500 */
+    --primary-hover: #4f46e5;   /* Indigo 600 */
+    --primary-glow: rgba(99, 102, 241, 0.4);
+    --accent: #0ea5e9;          /* Sky 500 */
+    --accent-hover: #0284c7;    /* Sky 600 */
+    
+    /* Cores Trigonométricas Didáticas */
+    --color-sin: #10b981;       /* Esmeralda (Seno / Y) */
+    --color-cos: #f43f5e;       /* Rosa/Vermelho (Cosseno / X) */
+    --color-tan: #a855f7;       /* Roxo (Tangente / T) */
+    
+    /* Cores Auxiliares */
+    --shadow-card: rgba(0, 0, 0, 0.3);
+    --axis-color: #475569;      /* Slate 600 */
+    --grid-line-color: #334155; /* Slate 700 */
+    --quadrant-highlight: rgba(99, 102, 241, 0.08);
+    
+    /* Transições */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- AJUSTES DO TEMA CLARO --- */
+[data-theme="light"] {
+    --bg-app: #f8fafc;          /* Slate 50 */
+    --bg-card: #ffffff;         /* Branco puro */
+    --bg-input: #f1f5f9;        /* Slate 100 */
+    --border-color: #e2e8f0;    /* Slate 200 */
+    --text-main: #0f172a;       /* Slate 900 */
+    --text-muted: #64748b;      /* Slate 500 */
+    --primary-glow: rgba(99, 102, 241, 0.2);
+    --shadow-card: rgba(99, 102, 241, 0.05);
+    --axis-color: #cbd5e1;      /* Slate 300 */
+    --grid-line-color: #e2e8f0; /* Slate 200 */
+    --quadrant-highlight: rgba(99, 102, 241, 0.04);
+}
+
+/* --- RESET & CONFIGURAÇÕES GERAIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    transition: background-color var(--transition-normal), border-color var(--transition-normal), color var(--transition-fast);
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 1.5rem;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    max-width: 1280px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* --- CABEÇALHO (HEADER) --- */
+.app-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--bg-card);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px var(--shadow-card);
+    line-height: 1;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* --- BOTÕES DE AÇÃO DO HEADER --- */
+.btn-icon {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px var(--shadow-card);
+}
+
+.btn-icon:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.btn-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Esconder ícone do tema oposto */
+.moon-icon { display: block; }
+.sun-icon { display: none; }
+
+[data-theme="light"] .moon-icon { display: none; }
+[data-theme="light"] .sun-icon { display: block; }
+
+/* --- ESTRUTURA DASHBOARD GRID --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.dashboard-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* --- CARDS MODERNOS (GLASSMORPHISM) --- */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 10px 15px -3px var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Badges */
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-primary {
+    background-color: rgba(99, 102, 241, 0.15);
+    color: var(--primary);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.badge-secondary {
+    background-color: var(--bg-input);
+    color: var(--text-muted);
+    border: 1px solid var(--border-color);
+}
+
+/* --- CÍRCULO TRIGONOMÉTRICO SVG --- */
+.circle-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 0.5rem;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+}
+
+[data-theme="light"] .circle-container {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+#trig-circle {
+    max-width: 400px;
+    max-height: 400px;
+    filter: drop-shadow(0 4px 6px var(--shadow-card));
+    user-select: none;
+}
+
+/* Estilos dos Elementos do SVG */
+.main-circle {
+    fill: none;
+    stroke: var(--text-main);
+    stroke-width: 2.5px;
+    opacity: 0.85;
+}
+
+.axis-line {
+    stroke: var(--axis-color);
+    stroke-width: 1.5px;
+    stroke-linecap: round;
+}
+
+.axis-arrow {
+    fill: var(--axis-color);
+}
+
+.tangent-axis-line {
+    stroke: var(--axis-color);
+    stroke-width: 1px;
+    stroke-dasharray: 4,4;
+    opacity: 0.6;
+}
+
+/* Quadrante Destaque */
+.quadrant-bg {
+    fill: var(--primary);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.quadrant-bg.active {
+    opacity: var(--quadrant-highlight-opacity, 0.08);
+}
+
+/* Linhas de Grade de Ângulos Notáveis */
+.grid-lines line {
+    stroke: var(--grid-line-color);
+    stroke-width: 0.8px;
+    opacity: 0.4;
+}
+
+/* Projeções */
+.proj-line {
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+    transition: stroke-dasharray var(--transition-fast);
+}
+
+.proj-sin {
+    stroke: var(--color-sin);
+    stroke-dasharray: 4,4;
+}
+
+.proj-cos {
+    stroke: var(--color-cos);
+    stroke-dasharray: 4,4;
+}
+
+.proj-cos-axis-highlight {
+    stroke: var(--color-cos);
+    stroke-width: 4px;
+}
+
+.proj-tan {
+    stroke: var(--color-tan);
+    stroke-width: 3px;
+}
+
+.radius-vector {
+    stroke: var(--primary);
+    stroke-width: 3.5px;
+    stroke-linecap: round;
+}
+
+.tangent-extension-line {
+    stroke: var(--text-muted);
+    stroke-width: 1.5px;
+    stroke-dasharray: 3,3;
+    opacity: 0.65;
+}
+
+.angle-arc-line {
+    stroke: var(--primary);
+    stroke-width: 2px;
+}
+
+/* Nós (Pontos) */
+.moving-point-node {
+    fill: var(--primary);
+    stroke: #ffffff;
+    stroke-width: 2.5px;
+    cursor: grab;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    transition: r var(--transition-fast), fill var(--transition-fast);
+}
+
+.moving-point-node:hover, .moving-point-node:active {
+    r: 10px;
+    fill: var(--primary-hover);
+}
+
+.moving-point-node:active {
+    cursor: grabbing;
+}
+
+.tangent-point-node {
+    fill: var(--color-tan);
+    stroke: #ffffff;
+    stroke-width: 1.5px;
+    display: none; /* Só mostra se a tangente existir */
+}
+
+/* Textos SVG */
+.axis-label {
+    fill: var(--text-main);
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.label-tan {
+    fill: var(--color-tan);
+}
+
+.svg-angle-text {
+    fill: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ref-label {
+    fill: var(--text-muted);
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.quadrant-label {
+    fill: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.25;
+}
+
+/* --- CONTROLES DE ÂNGULO --- */
+.control-row {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Slider Customizado */
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.slider {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--bg-input);
+    outline: none;
+    cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid #ffffff;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    transition: transform var(--transition-fast);
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: var(--primary-hover);
+}
+
+/* Botões Stepper (- e +) */
+.btn-stepper {
+    background: var(--bg-input);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-stepper:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+/* Entrada Direta de Ângulo */
+.direct-input-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.input-number-wrapper {
+    display: flex;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding-right: 0.75rem;
+    overflow: hidden;
+}
+
+.input-number {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    width: 60px;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+}
+
+/* Remover setas do input number */
+.input-number::-webkit-outer-spin-button,
+.input-number::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.input-addon {
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 1rem 0;
+}
+
+/* Animação Controles */
+.animation-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Botões Estilizados */
+.btn {
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 6px -1px var(--shadow-card);
+    transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.btn-accent:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-icon-text svg {
+    width: 18px;
+    height: 18px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.speed-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.speed-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.speed-buttons {
+    display: flex;
+    background: var(--bg-input);
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.btn-speed {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-speed.active {
+    background: var(--bg-card);
+    color: var(--primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* --- PAINEL DE ESTATÍSTICAS (GRID) --- */
+.grid-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.stat-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.stat-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+    font-weight: 500;
+}
+
+/* Gradiente na estatística principal */
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Cores específicas de cada função */
+.border-sin { border-left: 3.5px solid var(--color-sin); }
+.border-cos { border-left: 3.5px solid var(--color-cos); }
+.border-tan { border-left: 3.5px solid var(--color-tan); }
+
+.title-sin { color: var(--color-sin); }
+.title-cos { color: var(--color-cos); }
+.title-tan { color: var(--color-tan); }
+
+.val-sin { color: var(--color-sin); }
+.val-cos { color: var(--color-cos); }
+.val-tan { color: var(--color-tan); }
+
+/* --- GRÁFICO (CANVAS) --- */
+.canvas-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    padding: 0.5rem;
+}
+
+[data-theme="light"] .canvas-container {
+    background: rgba(0, 0, 0, 0.02);
+}
+
+#wave-chart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chart-legend {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--text-muted);
+}
+
+.color-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.bg-sin { background-color: var(--color-sin); }
+.bg-cos { background-color: var(--color-cos); }
+
+/* --- ÂNGULOS NOTÁVEIS --- */
+.notable-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+    gap: 0.5rem;
+}
+
+.btn-notable {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.5rem 0.25rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.btn-notable:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.btn-notable.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+}
+
+.rad-label {
+    font-size: 0.7rem;
+    font-weight: 400;
+    opacity: 0.75;
+}
+
+.btn-notable.active .rad-label {
+    opacity: 0.9;
+}
+
+/* --- HISTÓRICO RECENTE --- */
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.history-item {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.history-item:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.history-empty {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem 0;
+}
+
+.btn-text-link {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-text-link:hover {
+    text-decoration: underline;
+    color: var(--primary-hover);
+}
+
+/* --- SEÇÃO QUIZ --- */
+.quiz-section {
+    margin-top: 0.5rem;
+}
+
+.grid-header-quiz {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.quiz-title-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.quiz-badge {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.quiz-score-panel {
+    display: flex;
+    gap: 1rem;
+}
+
+.score-indicator {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.score-num {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.quiz-layout {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.quiz-divider {
+    width: 1px;
+    background-color: var(--border-color);
+}
+
+.quiz-gameplay {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    justify-content: center;
+}
+
+.question-container {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 1.25rem;
+    border-radius: 12px;
+    text-align: center;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.question-instruction {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+}
+
+.question-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.quiz-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.btn-option {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-option:hover {
+    border-color: var(--primary);
+    background: var(--bg-input);
+    transform: translateY(-1px);
+}
+
+/* Classes de acerto e erro das opções */
+.btn-option.correct {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    border-color: var(--color-sin) !important;
+    color: var(--color-sin) !important;
+}
+
+.btn-option.incorrect {
+    background-color: rgba(244, 63, 94, 0.15) !important;
+    border-color: var(--color-cos) !important;
+    color: var(--color-cos) !important;
+}
+
+.quiz-flow-controls {
+    display: flex;
+    justify-content: center;
+}
+
+.quiz-feedback-box {
+    background: var(--bg-input);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    animation: slideUp 0.2s ease-out;
+}
+
+.quiz-feedback-box.correct-box {
+    border-left: 4px solid var(--color-sin);
+}
+
+.quiz-feedback-box.incorrect-box {
+    border-left: 4px solid var(--color-cos);
+}
+
+#feedback-message {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.feedback-icon-placeholder {
+    font-size: 1.25rem;
+}
+
+/* Painel de Conquistas (Achievements) */
+.quiz-achievements {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.quiz-achievements h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.75rem;
+}
+
+.badge-achievement {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 0.5rem;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.35rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.badge-icon {
+    font-size: 1.6rem;
+}
+
+.badge-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+/* Estado bloqueado das conquistas */
+.badge-achievement.locked {
+    opacity: 0.35;
+    filter: grayscale(1);
+}
+
+/* Animação quando desbloqueada */
+.badge-achievement.unlocked-pulse {
+    animation: unlockGlow 1s ease infinite alternate;
+}
+
+@keyframes unlockGlow {
+    0% {
+        box-shadow: 0 0 5px var(--primary-glow);
+        transform: scale(1);
+    }
+    100% {
+        box-shadow: 0 0 15px var(--primary-glow);
+        transform: scale(1.05);
+    }
+}
+
+/* --- RODAPÉ --- */
+.app-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.25rem;
+    margin-top: 0.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- COMPONENTES MATEMÁTICOS E PASSOS (DIDÁTICO) --- */
+.steps-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.step-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.step-num {
+    background: var(--primary);
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px var(--primary-glow);
+}
+
+.step-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.step-content h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.formula-desc {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.formula-display {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0.25rem 0;
+}
+
+.formula-var {
+    color: var(--accent);
+    font-style: italic;
+}
+
+/* Frações em HTML/CSS Puro */
+.fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    padding: 0 4px;
+    font-size: 0.85em;
+    line-height: 1.1;
+}
+
+.numerator {
+    border-bottom: 1.5px solid var(--text-main);
+    padding-bottom: 1px;
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+}
+
+.denominator {
+    padding-top: 1px;
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+}
+
+.formula-step-calc {
+    background-color: var(--bg-input);
+    border-left: 3.3px solid var(--accent);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-family: monospace, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* --- RESPONSIVIDADE (MEDIA QUERIES) --- */
+@media (max-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .quiz-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .quiz-divider {
+        height: 1px;
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding: 0.75rem;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .header-actions {
+        align-self: flex-end;
+    }
+    
+    .grid-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .quiz-options-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .formula-step-calc {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

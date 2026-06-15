@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Círculo Trigonométrico Interativo - Aprenda Trigonometria de Forma Visual</title>
+    <meta name="description" content="Explore o círculo trigonométrico de forma interativa. Visualize seno, cosseno e tangente, pratique com o quiz educativo e acompanhe os gráficos em tempo real.">
+    <!-- Fonte moderna Outfit para uma estética premium e limpa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Cabeçalho Principal -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-area">
+                    <span class="logo-icon">θ</span>
+                    <div>
+                        <h1>Trigonométrica</h1>
+                        <p class="subtitle">Explorador Interativo do Círculo Trigonométrico</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <!-- Alternador de Tema Claro/Escuro -->
+                    <button id="theme-toggle" class="btn-icon" aria-label="Alternar Tema" title="Alternar entre tema claro e escuro">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Container do Dashboard principal -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUNA ESQUERDA: Círculo Interativo e Controles -->
+            <section class="dashboard-column column-left">
+                <!-- Cartão do Círculo Trigonométrico -->
+                <div class="card interactive-card">
+                    <div class="card-header">
+                        <h2>Círculo Trigonométrico</h2>
+                        <span class="badge badge-primary">Interativo</span>
+                    </div>
+                    <div class="card-body circle-container">
+                        <!-- Círculo Trigonométrico renderizado com SVG para alta definição -->
+                        <svg id="trig-circle" viewBox="0 0 440 440" width="100%" height="100%">
+                            <!-- Definições para marcadores e gradientes -->
+                            <defs>
+                                <radialGradient id="circle-glow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="var(--primary-glow)" stop-opacity="0.15" />
+                                    <stop offset="100%" stop-color="var(--primary-glow)" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Brilho de fundo no círculo -->
+                            <circle cx="220" cy="220" r="160" fill="url(#circle-glow)" />
+
+                            <!-- Sombras de quadrante (destaque do quadrante ativo) -->
+                            <rect id="quad-1-bg" x="220" y="60" width="160" height="160" class="quadrant-bg" />
+                            <rect id="quad-2-bg" x="60" y="60" width="160" height="160" class="quadrant-bg" />
+                            <rect id="quad-3-bg" x="60" y="220" width="160" height="160" class="quadrant-bg" />
+                            <rect id="quad-4-bg" x="220" y="220" width="160" height="160" class="quadrant-bg" />
+
+                            <!-- Linhas de Grade Auxiliares (Ângulos Notáveis) -->
+                            <g class="grid-lines">
+                                <line x1="81.4" y1="140" x2="358.6" y2="300" stroke-dasharray="2,4" /> <!-- 30° / 210° -->
+                                <line x1="106.8" y1="106.8" x2="333.2" y2="333.2" stroke-dasharray="2,4" /> <!-- 45° / 225° -->
+                                <line x1="140" y1="81.4" x2="300" y2="358.6" stroke-dasharray="2,4" /> <!-- 60° / 240° -->
+                                <line x1="81.4" y1="300" x2="358.6" y2="140" stroke-dasharray="2,4" /> <!-- 150° / 330° -->
+                                <line x1="106.8" y1="333.2" x2="333.2" y2="106.8" stroke-dasharray="2,4" /> <!-- 135° / 315° -->
+                                <line x1="140" y1="358.6" x2="300" y2="81.4" stroke-dasharray="2,4" /> <!-- 120° / 300° -->
+                            </g>
+
+                            <!-- Círculo Unitário Principal (Raio = 160px) -->
+                            <circle cx="220" cy="220" r="160" class="main-circle" />
+
+                            <!-- Eixos X e Y -->
+                            <line x1="30" y1="220" x2="410" y2="220" class="axis-line" />
+                            <line x1="220" y1="30" x2="220" y2="410" class="axis-line" />
+                            
+                            <!-- Setas dos eixos -->
+                            <path d="M 405 216 L 410 220 L 405 224 Z" class="axis-arrow" />
+                            <path d="M 216 35 L 220 30 L 224 35 Z" class="axis-arrow" />
+
+                            <!-- Linha da Tangente (Fixa na vertical x = 380, que é 220 + 160) -->
+                            <line x1="380" y1="30" x2="380" y2="410" class="tangent-axis-line" />
+
+                            <!-- Projeções Trigonométricas (Valores em Tempo Real) -->
+                            <!-- Projeção Cosseno (Eixo X) -->
+                            <line id="proj-cos-axis" x1="220" y1="220" x2="333" y2="220" class="proj-line proj-cos-axis-highlight" />
+                            <!-- Projeção Seno (Linha Vertical do ponto ao Eixo X) -->
+                            <line id="proj-sin" x1="333" y1="128" x2="333" y2="220" class="proj-line proj-sin" />
+                            <!-- Projeção Cosseno (Linha Horizontal do ponto ao Eixo Y) -->
+                            <line id="proj-cos" x1="333" y1="128" x2="220" y2="128" class="proj-line proj-cos" />
+                            <!-- Projeção Tangente (Do ponto de interseção até o eixo X) -->
+                            <line id="proj-tan" x1="380" y1="220" x2="380" y2="128" class="proj-line proj-tan" />
+                            
+                            <!-- Raio Vetor (Linha do centro ao ponto do círculo) -->
+                            <line id="radius-line" x1="220" y1="220" x2="333" y2="128" class="radius-vector" />
+                            
+                            <!-- Linha de extensão para a Tangente (do centro passando pelo ponto até tocar a linha tangente) -->
+                            <line id="tangent-extension" x1="220" y1="220" x2="380" y2="128" class="tangent-extension-line" />
+
+                            <!-- Arco do Ângulo -->
+                            <path id="angle-arc" d="M 260 220 A 40 40 0 0 0 250 190" fill="none" class="angle-arc-line" />
+
+                            <!-- Ponto Móvel no Círculo (Interativo) -->
+                            <circle id="moving-point" cx="333" cy="128" r="8" class="moving-point-node" />
+                            
+                            <!-- Interseção com a linha tangente -->
+                            <circle id="tangent-point" cx="380" cy="128" r="6" class="tangent-point-node" />
+
+                            <!-- Rótulos dos Eixos -->
+                            <text x="395" y="240" class="axis-label font-medium">cos (x)</text>
+                            <text x="235" y="45" class="axis-label font-medium">sen (y)</text>
+                            <text x="395" y="45" class="axis-label label-tan font-medium">tan (t)</text>
+                            
+                            <!-- Rótulo do Ângulo θ -->
+                            <text id="angle-label-svg" x="250" y="205" class="svg-angle-text">θ</text>
+
+                            <!-- Rótulos de Valores Estáticos de Referência -->
+                            <text x="210" y="235" class="ref-label">0</text>
+                            <text x="375" y="235" class="ref-label">1</text>
+                            <text x="225" y="70" class="ref-label">1</text>
+                            <text x="50" y="235" class="ref-label">-1</text>
+                            <text x="225" y="375" class="ref-label">-1</text>
+
+                            <!-- Rótulos fixos dos quadrantes -->
+                            <text x="340" y="90" class="quadrant-label">I Q</text>
+                            <text x="90" y="90" class="quadrant-label">II Q</text>
+                            <text x="90" y="360" class="quadrant-label">III Q</text>
+                            <text x="340" y="360" class="quadrant-label">IV Q</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Cartão de Controles -->
+                <div class="card controls-card">
+                    <div class="card-header">
+                        <h2>Controles do Ângulo</h2>
+                    </div>
+                    <div class="card-body">
+                        <!-- Ajuste manual de ângulo -->
+                        <div class="control-row">
+                            <label for="angle-slider" class="control-label">Ajuste o Ângulo (θ):</label>
+                            <div class="slider-container">
+                                <button id="btn-deg-minus" class="btn-stepper" aria-label="Diminuir 1 grau" title="Diminuir 1°">−</button>
+                                <input type="range" id="angle-slider" min="0" max="360" value="45" class="slider">
+                                <button id="btn-deg-plus" class="btn-stepper" aria-label="Aumentar 1 grau" title="Aumentar 1°">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Entrada numérica direta -->
+                        <div class="control-row direct-input-row">
+                            <label for="angle-number" class="control-label">Valor exato:</label>
+                            <div class="input-number-wrapper">
+                                <input type="number" id="angle-number" min="0" max="360" value="45" class="input-number">
+                                <span class="input-addon">°</span>
+                            </div>
+                        </div>
+
+                        <hr class="divider">
+
+                        <!-- Controles de Animação -->
+                        <div class="animation-controls">
+                            <button id="btn-play-pause" class="btn btn-primary btn-icon-text">
+                                <span class="btn-icon-svg">
+                                    <svg class="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                                    <svg class="pause-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg>
+                                </span>
+                                <span id="play-btn-text">Girar Automaticamente</span>
+                            </button>
+                            
+                            <div class="speed-selector">
+                                <span class="speed-label">Velocidade:</span>
+                                <div class="speed-buttons">
+                                    <button class="btn-speed active" data-speed="slow">Lenta</button>
+                                    <button class="btn-speed" data-speed="medium">Média</button>
+                                    <button class="btn-speed" data-speed="fast">Rápida</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NOVO: Cartão de Fórmulas e Passo a Passo (Didático) -->
+                <div class="card formulas-card">
+                    <div class="card-header">
+                        <h2>Como Calcular (Passo a Passo)</h2>
+                        <span class="badge badge-accent">Passo a Passo</span>
+                    </div>
+                    <div class="card-body steps-container">
+                        <!-- Passo 1: Radianos -->
+                        <div class="step-item">
+                            <div class="step-num">1</div>
+                            <div class="step-content">
+                                <h3>Conversão para Radianos</h3>
+                                <div class="formula-display">
+                                    <span class="formula-var">Rad</span> = <span class="formula-var">Graus</span> &times; 
+                                    <div class="fraction">
+                                        <span class="numerator">&pi;</span>
+                                        <span class="denominator">180&deg;</span>
+                                    </div>
+                                </div>
+                                <div class="formula-step-calc" id="step-calc-rad">
+                                    45&deg; &times; <div class="fraction"><span class="numerator">&pi;</span><span class="denominator">180&deg;</span></div> = <div class="fraction"><span class="numerator">&pi;</span><span class="denominator">4</span></div> &approx; 0.785 rad
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Passo 2: Seno e Cosseno -->
+                        <div class="step-item">
+                            <div class="step-num">2</div>
+                            <div class="step-content">
+                                <h3>Seno & Cosseno (Coordenadas)</h3>
+                                <p class="formula-desc">No círculo unitário (Raio = 1), o Cosseno é a projeção horizontal (X) e o Seno é a projeção vertical (Y).</p>
+                                <div class="formula-display">
+                                    <span class="formula-var">cos(&theta;)</span> = X &nbsp;|&nbsp; <span class="formula-var">sen(&theta;)</span> = Y
+                                </div>
+                                <div class="formula-step-calc" id="step-calc-coords">
+                                    cos(45&deg;) = X = 0.707 &nbsp;|&nbsp; sen(45&deg;) = Y = 0.707
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Passo 3: Tangente -->
+                        <div class="step-item">
+                            <div class="step-num">3</div>
+                            <div class="step-content">
+                                <h3>Tangente (Divisão ou Eixo Tangente)</h3>
+                                <div class="formula-display">
+                                    <span class="formula-var">tan(&theta;)</span> = 
+                                    <div class="fraction">
+                                        <span class="numerator">sen(&theta;)</span>
+                                        <span class="denominator">cos(&theta;)</span>
+                                    </div>
+                                     = 
+                                    <div class="fraction">
+                                        <span class="numerator">Y</span>
+                                        <span class="denominator">X</span>
+                                    </div>
+                                </div>
+                                <div class="formula-step-calc" id="step-calc-tan">
+                                    tan(45&deg;) = <div class="fraction"><span class="numerator">0.707</span><span class="denominator">0.707</span></div> = 1.000
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUNA DIREITA: Estatísticas, Gráfico, Tabela de Notáveis e Histórico -->
+            <section class="dashboard-column column-right">
+                <!-- Painel de Informações Trigonométricas -->
+                <div class="card stats-card">
+                    <div class="card-header">
+                        <h2>Valores e Medidas</h2>
+                    </div>
+                    <div class="card-body grid-stats">
+                        <!-- Grau -->
+                        <div class="stat-box">
+                            <span class="stat-title">Graus</span>
+                            <span id="stat-degrees" class="stat-value text-gradient">45°</span>
+                        </div>
+                        <!-- Radianos -->
+                        <div class="stat-box">
+                            <span class="stat-title">Radianos</span>
+                            <span id="stat-radians" class="stat-value">π/4 rad</span>
+                            <span id="stat-radians-decimal" class="stat-subtitle">0.785 rad</span>
+                        </div>
+                        <!-- Seno (Y) -->
+                        <div class="stat-box border-sin">
+                            <span class="stat-title title-sin">Seno (Y)</span>
+                            <span id="stat-sin" class="stat-value val-sin">0.707</span>
+                            <span id="math-sin-relation" class="stat-subtitle">sen(45°) = √2/2</span>
+                        </div>
+                        <!-- Cosseno (X) -->
+                        <div class="stat-box border-cos">
+                            <span class="stat-title title-cos">Cosseno (X)</span>
+                            <span id="stat-cos" class="stat-value val-cos">0.707</span>
+                            <span id="math-cos-relation" class="stat-subtitle">cos(45°) = √2/2</span>
+                        </div>
+                        <!-- Tangente -->
+                        <div class="stat-box border-tan">
+                            <span class="stat-title title-tan">Tangente</span>
+                            <span id="stat-tan" class="stat-value val-tan">1.000</span>
+                            <span id="math-tan-relation" class="stat-subtitle">sen(θ) / cos(θ)</span>
+                        </div>
+                        <!-- Quadrante -->
+                        <div class="stat-box" id="stat-quadrant-box">
+                            <span class="stat-title">Quadrante</span>
+                            <span id="stat-quadrant" class="stat-value">1º Quadrante</span>
+                            <span id="stat-quadrant-coords" class="stat-subtitle">(X > 0, Y > 0)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Seno e Cosseno em tempo real -->
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h2>Gráfico das Funções</h2>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="color-dot bg-sin"></span>Seno</span>
+                            <span class="legend-item"><span class="color-dot bg-cos"></span>Cosseno</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="canvas-container">
+                            <canvas id="wave-chart" width="480" height="180"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabela de Ângulos Notáveis -->
+                <div class="card notable-card">
+                    <div class="card-header">
+                        <h2>Ângulos Notáveis</h2>
+                        <span class="badge badge-secondary">Clique para definir</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="notable-grid" id="notable-angles-container">
+                            <!-- Os botões serão gerados dinamicamente via JS ou podem ser codificados -->
+                            <!-- Vamos colocar aqui de forma estática para carregamento instantâneo, com dados de radianos -->
+                            <button class="btn-notable" data-angle="0">0° <span class="rad-label">0</span></button>
+                            <button class="btn-notable" data-angle="30">30° <span class="rad-label">π/6</span></button>
+                            <button class="btn-notable" data-angle="45">45° <span class="rad-label">π/4</span></button>
+                            <button class="btn-notable" data-angle="60">60° <span class="rad-label">π/3</span></button>
+                            <button class="btn-notable" data-angle="90">90° <span class="rad-label">π/2</span></button>
+                            <button class="btn-notable" data-angle="120">120° <span class="rad-label">2π/3</span></button>
+                            <button class="btn-notable" data-angle="135">135° <span class="rad-label">3π/4</span></button>
+                            <button class="btn-notable" data-angle="150">150° <span class="rad-label">5π/6</span></button>
+                            <button class="btn-notable" data-angle="180">180° <span class="rad-label">π</span></button>
+                            <button class="btn-notable" data-angle="270">270° <span class="rad-label">3π/2</span></button>
+                            <button class="btn-notable" data-angle="360">360° <span class="rad-label">2π</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Histórico de Ângulos Visualizados -->
+                <div class="card history-card">
+                    <div class="card-header">
+                        <h2>Histórico Recente</h2>
+                        <button id="btn-clear-history" class="btn-text-link">Limpar</button>
+                    </div>
+                    <div class="card-body">
+                        <ul class="history-list" id="history-container">
+                            <li class="history-empty">Nenhum ângulo visualizado ainda</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- SEÇÃO DO QUIZ: Testar Conhecimento -->
+        <section class="quiz-section">
+            <div class="card quiz-card">
+                <div class="card-header grid-header-quiz">
+                    <div class="quiz-title-area">
+                        <span class="quiz-badge">Quiz</span>
+                        <h2>Testar Conhecimento</h2>
+                    </div>
+                    <!-- Painel de Pontuação -->
+                    <div class="quiz-score-panel">
+                        <div class="score-indicator">Pontos: <span id="quiz-score" class="score-num">0</span></div>
+                        <div class="score-indicator">Recorde: <span id="quiz-highscore" class="score-num">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="card-body quiz-layout">
+                    <!-- Painel de Jogo -->
+                    <div class="quiz-gameplay">
+                        <div id="quiz-question-container" class="question-container">
+                            <p class="question-instruction">Clique abaixo para iniciar o teste.</p>
+                            <p id="quiz-question-text" class="question-text">Pronto para testar suas habilidades em trigonometria?</p>
+                        </div>
+
+                        <!-- Alternativas -->
+                        <div id="quiz-options-container" class="quiz-options-grid hidden">
+                            <!-- Botões de opções criados via JS -->
+                        </div>
+
+                        <!-- Controles de Fluxo -->
+                        <div class="quiz-flow-controls">
+                            <button id="btn-start-quiz" class="btn btn-accent">Iniciar Quiz</button>
+                            <button id="btn-next-question" class="btn btn-primary hidden">Próxima Pergunta</button>
+                        </div>
+
+                        <!-- Feedback de Resposta -->
+                        <div id="quiz-feedback" class="quiz-feedback-box hidden">
+                            <span id="feedback-icon" class="feedback-icon-placeholder"></span>
+                            <p id="feedback-message">Sua resposta está...</p>
+                        </div>
+                    </div>
+
+                    <!-- Divisor Vertical no Desktop -->
+                    <div class="quiz-divider"></div>
+
+                    <!-- Painel de Conquistas (Desafio) -->
+                    <div class="quiz-achievements">
+                        <h3>Suas Conquistas</h3>
+                        <div class="achievements-grid" id="achievements-container">
+                            <!-- Conquista 1 -->
+                            <div class="badge-achievement locked" id="badge-first-correct" title="Acerte sua primeira pergunta no Quiz.">
+                                <span class="badge-icon">🎯</span>
+                                <span class="badge-name">Primeiro Passo</span>
+                            </div>
+                            <!-- Conquista 2 -->
+                            <div class="badge-achievement locked" id="badge-notable-master" title="Acerte uma pergunta sobre Ângulos Notáveis.">
+                                <span class="badge-icon">✨</span>
+                                <span class="badge-name">Mestre Notável</span>
+                            </div>
+                            <!-- Conquista 3 -->
+                            <div class="badge-achievement locked" id="badge-streak-5" title="Acerte 5 perguntas seguidas sem errar.">
+                                <span class="badge-icon">🔥</span>
+                                <span class="badge-name">No Ritmo</span>
+                            </div>
+                            <!-- Conquista 4 -->
+                            <div class="badge-achievement locked" id="badge-quadrant-expert" title="Acerte 3 perguntas seguidas sobre Quadrantes.">
+                                <span class="badge-icon">🧭</span>
+                                <span class="badge-name">Navegador</span>
+                            </div>
+                            <!-- Conquista 5 -->
+                            <div class="badge-achievement locked" id="badge-perfect-10" title="Chegue a 10 acertos totais no Quiz.">
+                                <span class="badge-icon">🏆</span>
+                                <span class="badge-name">Trigonomestre</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rodapé Didático -->
+        <footer class="app-footer">
+            <p><strong>Foco Pedagógico:</strong> Desenvolvido para fins didáticos. Ideal para estudantes do curso Técnico em Desenvolvimento de Sistemas explorarem HTML5, CSS3, SVG, Canvas e JavaScript moderno.</p>
+            <p>&copy; 2026 - Aplicativo Educativo do Círculo Trigonométrico</p>
+        </footer>
+    </div>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
